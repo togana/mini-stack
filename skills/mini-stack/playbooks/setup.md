@@ -9,7 +9,7 @@ mini-task を入れ、フロントエンドのリポジトリなら mini-design-
    - インストールに失敗した時 (npm に無い、取ってこられないなど) と、入った依存や書き足されたものがリポジトリの決まりに合わない時は、ここで止まらない。この手順で変えたものを全部戻す。決まりの例外を足すかどうかは、エージェントが決めずに依頼者に聞く。失敗したコマンドとエラー、または合わない決まりを `mini-task decide` に残す。`待ち: mini-design-review を入れる` のタスクを作って open のまま残し、いつ入れられるかと、再開する時の手順を書く。4 に進む。
 4. 確かめる。
    - `mini-task where` に DB のパスが出て、`not created yet` が出ない。
-   - `.claude/settings.json` に `mini-task prime --hook`、`mini-task heartbeat --quiet`、`mini-task sync --quiet || true` の 3 つのフックがある。
+   - `.claude/settings.json` に `mini-task setup claude` が書いたフックがあり、その中に `mini-task prime --hook` がある。ほかにどのフックが入るかは、mini-task の README にある。
    - mini-design-review を入れた場合だけ、`MINI_DESIGN_REVIEW=1` を付けてビルドした出力に `data-mdr-src` があり、付けずにビルドした出力には無い。
 5. `AGENTS.md`、`.claude/settings.json`、変えた設定ファイルをコミットする。コミットするまで、ほかの worktree ではフックが効かない。
 6. [opening-a-pr](opening-a-pr.md) を通る。

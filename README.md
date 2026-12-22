@@ -12,6 +12,8 @@ Claude Code に開発を頼む時に、何をしたかと、なぜそうした�
 - [mini-task](https://github.com/togana/mini-task): タスクと決めたことを記録するコマンドです。並べて動くエージェントどうしで、同じ記録を見ます。
 - [mini-design-review](https://github.com/togana/mini-design-review) (npm の `@togana/mini-design-review`): preview の画面に付けたコメントを、エージェントに渡すプロンプトとして書き出す Vite プラグインです。
 
+個人で使うことを想定しています。記録は、リポジトリごとの mini-task の DB に残り、ほかの人やほかのマシンとは共有しません。
+
 作りは [pstack](https://github.com/cursor/plugins/tree/main/pstack) の `poteto-mode` に倣っています。
 
 ## 入れる
@@ -36,7 +38,7 @@ Claude Code で、次の 2 つを実行します。
 /plugin marketplace add /path/to/mini-stack
 ```
 
-入れる先は、既定ではユーザーの設定 (`~/.claude/settings.json`) で、全部のリポジトリで効きます。使うリポジトリだけに入れる時は、そのリポジトリの中で、2 つとも `--scope` を付けて実行します。`local` は自分だけに効き、`.claude/settings.local.json` に書かれてコミットされません。`project` はリポジトリを使う全員に効き、`.claude/settings.json` に書かれます。
+入れる先は、既定ではユーザーの設定 (`~/.claude/settings.json`) で、全部のリポジトリで効きます。使うリポジトリだけに入れる時は、そのリポジトリの中で、2 つとも `--scope local` を付けて実行します。`.claude/settings.local.json` に書かれ、コミットされません。
 
 ```bash
 claude plugin marketplace add togana/mini-stack --scope local
@@ -57,7 +59,7 @@ claude plugin details mini-stack@mini-stack
 そのリポジトリに mini-task の DB かフックが無ければ、setup が次のもののうち足りないものを足してコミットします。
 
 - `AGENTS.md`: mini-task の使い方を、エージェント向けに書いた節。
-- `.claude/settings.json`: mini-task のフック 3 つ (セッションの開始、ツールを使った後、応答の終わり)。
+- `.claude/settings.json`: mini-task のフック。どのフックが入るかは、mini-task の README の「使い始める」にあります。
 - `.mini-task/`: タスクの DB。git の管理からは自動で外れます。
 - mini-design-review を足した時は、`package.json` と lockfile、Vite の設定。
 
