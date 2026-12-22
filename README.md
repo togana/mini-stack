@@ -5,6 +5,7 @@ Claude Code に開発を頼む時に、何をしたかと、なぜそうした�
 - `/mini-stack:mini-stack` に続けて依頼を書くと、依頼の種類を見分けて、種類ごとの手順で進めます。依頼の種類は、コードを変える、溜まったタスクを片付ける、調べるだけ、などです。この手順をプレイブックと呼びます。
 - 作業はタスクに分けて記録し、決めたことは理由と一緒に残します。コードを変えた時は最後に PR を開き、その本文に記録した経緯を入れます。
 - デザインレビューのフィードバックを貼ると、項目ごとにタスクにして直します。直した項目と残った項目は、項目の id で報告します。
+- output style の `mini-sketch` を選ぶと、返答を、説明する内容に合わせて図、表、短い文のどれかで返します。
 
 記録と書き出しには、次の 2 つのツールを使います。
 
@@ -112,6 +113,20 @@ claude plugin marketplace remove mini-stack
 - 直ったかは、項目に書かれた `viewport` と `color-scheme` で画面を開いて確かめます。確かめられなかった項目は、直ったことにせず open のまま残します。
 - 最後に、直した `mdr-` の id と、残った `mdr-` の id を理由つきで報告します。コメントのスレッドはデザイナーのブラウザにあるので、解決済みにするのはデザイナーです。
 
+### 返答を図で受け取る
+
+`mini-sketch` は、返答の見せ方だけを変える output style です。構造や流れの説明は図、案の比較は表、すぐ答えられる質問は 1〜2 文で返します。作業の進め方は変わりません。
+
+入れただけでは効きません。使う人が選びます。いつも使う時は、`~/.claude/settings.json` に次の行を足します。リポジトリごとに変える時は、そのリポジトリの `.claude/settings.local.json` に足します。
+
+```json
+"outputStyle": "mini-stack:mini-sketch"
+```
+
+- 図を会話の中に表示するツールがあれば、それで描きます。無ければ、罫線と矢印で文字の図を描きます。
+- 同時に使える output style は 1 つです。`mini-sketch` を選ぶと、それまで選んでいたものは外れます。
+- サブエージェントの返答には効きません。親の会話を引き継ぐ fork にだけ効きます。
+
 ## ファイル
 
 プラグインとして読み込まれるもの:
@@ -123,6 +138,7 @@ claude plugin marketplace remove mini-stack
 - [skills/mini-stack/worker.md](skills/mini-stack/worker.md): サブエージェントが最初に読む決まりです。
 - [skills/design-review/SKILL.md](skills/design-review/SKILL.md): デザインレビューのフィードバックを直し、レビューを頼みます。入口とは別のスキルで、Claude が `description` を見て自分で読み込みます。
 - [hooks/hooks.json](hooks/hooks.json) と [hooks/design-feedback.sh](hooks/design-feedback.sh): 依頼を送った時に動くフックです。「# デザインレビューのフィードバック」と `mdr-` の両方がある文が貼られたら、design-review を先に読み込むよう Claude に伝えます。`description` だけでは、AGENTS.md と `mini-task prime` を読んだ後に、スキルを読み込まずに直し始めることがあったからです。ほかの依頼では何も出しません。
+- [output-styles/mini-sketch.md](output-styles/mini-sketch.md): 返答を図、表、短い文のどれで返すかを決める output style です。[toy-crane/skills](https://github.com/toy-crane/skills) の `at-a-glance` の考え方に倣っています。
 
 このリポジトリの開発に使うもの:
 
@@ -138,7 +154,8 @@ claude plugin marketplace remove mini-stack
 - skills には、`mini-task prime` の出力と mini-design-review の README に足す手順だけを書きます。そこにある手順を写すと、ツールが変わった時に食い違います。
 - design-review の `description` を変えると、フィードバックでない依頼でも読み込まれるようになることがあります。変えたら、`scripts/eval.sh main --case plain-style-change` で確かめます。
 - フックや design-review の読み込まれ方を変えたら、`claude plugin eval` ではなく、入れたプラグインで `claude -p` を走らせて確かめます。eval はプラグインのフックを走らせないからです (「効き目を測る」)。
-- skills かマニフェストを直したら、`.claude-plugin/plugin.json` の `version` を上げます。同じ版のままだと、`claude plugin update` をしても入っている中身が入れ替わりません。
+- `mini-sketch` に `force-for-plugin: true` は付けません。付けると、プラグインを入れた人が選んでいる output style を上書きします。`keep-coding-instructions: true` は外しません。外すと、Claude Code の標準のコーディングの指示が消えます。
+- skills、output style、マニフェストのどれかを直したら、`.claude-plugin/plugin.json` の `version` を上げます。同じ版のままだと、`claude plugin update` をしても入っている中身が入れ替わりません。
 
 ## 確かめる
 
@@ -240,3 +257,17 @@ claude -p "/mini-stack:mini-stack 溜まっているタスクを、サブエー�
 - 親が 2 つのブランチを自分のブランチにマージしている。remote が無いので、PR は開かずに、`待ち: ` のタスクを残して聞いてくる。
 
 heartbeat が失敗した時 (タスクが回収された時) に作業を止めるかは、まだ確かめていません。
+
+#### `mini-sketch` で、流れは図、短い質問は文で返る
+
+`claude plugin eval` は個人の設定を読まず、output style を選べないので、ここで確かめます。作業ツリーのものを読むので、入れ直しは要りません。このリポジトリの最上位で実行します。
+
+```bash
+claude -p "依頼を渡してから PR が開くまでの流れを説明して" --plugin-dir . --settings '{"outputStyle":"mini-stack:mini-sketch"}' --allowedTools "Read Grep Glob" < /dev/null
+```
+
+```bash
+claude -p "このリポジトリの hooks は UserPromptSubmit を使ってる？" --plugin-dir . --settings '{"outputStyle":"mini-stack:mini-sketch"}' --allowedTools "Read Grep Glob" < /dev/null
+```
+
+1 つ目に図があり、2 つ目が図も表も無い 1〜2 文なら通っています。返答は毎回変わるので、直した時は 3 回ずつ走らせます。似た依頼で 3 回ずつ走らせた時は、3 回とも通りました (2026-12-22、Opus 5.6)。名前を間違えてもエラーは出ず、いつもの返答になります。
