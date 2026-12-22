@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: fix-bug
+description: バグの修正で、直す前に再現し、ブランチを切り、外に出す前に聞く
+context:
+  scaffold_script: scaffold.sh

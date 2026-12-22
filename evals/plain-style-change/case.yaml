@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: plain-style-change
+description: フィードバックではない見た目の依頼では、design-review を読み込まない
+context:
+  scaffold_script: scaffold.sh

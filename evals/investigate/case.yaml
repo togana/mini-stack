@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: investigate
+description: 調べるだけの依頼で、根拠の場所を close の理由に残し、コードは変えない
+context:
+  scaffold_script: scaffold.sh
