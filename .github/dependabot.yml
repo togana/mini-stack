@@ -1,0 +1,16 @@
+# GitHub Actions の更新。週に 1 回、PR を作る。PR は .github/workflows/check.yml が確かめ、通れば
+# .github/workflows/dependabot-automerge.yml が自動でマージする。
+#
+# check.yml の Claude Code の版は対象外なので、手で上げる。
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]

@@ -59,7 +59,7 @@ scripts/check.sh
 
 マニフェストと skills の書式、フックが反応する条件、Markdown の相対リンクの先を見ます。どれかが通らなければ、0 以外で終わります。`#` を含むリンクは見ません。
 
-PR と `main` への push では、[GitHub Actions](../.github/workflows/check.yml) が同じものを走らせます。通らない PR はマージできません。Claude Code の版は固定しているので、手で上げます。
+PR と `main` への push では、[GitHub Actions](../.github/workflows/check.yml) が同じものを走らせます。通らない PR はマージできません。Actions の版は Dependabot が週 1 回 PR で上げ、検査が通れば自動でマージされます。CI で使う Claude Code の版は対象外なので、手で上げます。
 
 ## 効き目を測る
 
