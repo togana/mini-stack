@@ -1,0 +1,14 @@
+{
+  "name": "mini-stack",
+  "owner": {
+    "name": "togana"
+  },
+  "description": "記録しながら開発を進める Claude Code プラグイン mini-stack の配布元",
+  "plugins": [
+    {
+      "name": "mini-stack",
+      "source": "./",
+      "description": "何をしたかと、なぜそうしたかを mini-task に記録しながら開発を進める。/mini-stack:mini-stack が依頼の種類を見分けて手順を選び、コードを変えたら経緯を入れた PR を開く。デザインレビューのフィードバックは、貼るだけで項目ごとに直す。"
+    }
+  ]
+}
