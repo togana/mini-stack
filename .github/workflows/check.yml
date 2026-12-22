@@ -1,0 +1,30 @@
+# PR と main への push で、手元と同じ scripts/check.sh を走らせる。
+# claude plugin validate はログインしなくても動くので、シークレットは渡さない。
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # 版は Dependabot の対象外なので、手で上げる。
+      - name: Claude Code を入れる
+        run: npm install -g @anthropic-ai/claude-code@2.1.352
+
+      - run: scripts/check.sh
