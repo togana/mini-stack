@@ -59,6 +59,8 @@ scripts/check.sh
 
 マニフェストと skills の書式、フックが反応する条件、Markdown の相対リンクの先を見ます。どれかが通らなければ、0 以外で終わります。`#` を含むリンクは見ません。
 
+PR と `main` への push では、[GitHub Actions](../.github/workflows/check.yml) が同じものを走らせます。通らない PR はマージできません。Claude Code の版は固定しているので、手で上げます。
+
 ## 効き目を測る
 
 [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) で [evals/](../evals/) の依頼を実際に走らせ、2 つの側の合格数を比べます。`jq` と、2.1.269 以降の Claude Code が要ります。
