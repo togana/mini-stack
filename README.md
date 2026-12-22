@@ -137,12 +137,13 @@ claude plugin marketplace remove mini-stack
 - [skills/mini-stack/playbooks/](skills/mini-stack/playbooks/): プレイブックです。進め方 1 つが 1 ファイルで、ファイル名は「使う」の表の進め方の名前と同じです。
 - [skills/mini-stack/worker.md](skills/mini-stack/worker.md): サブエージェントが最初に読む決まりです。
 - [skills/design-review/SKILL.md](skills/design-review/SKILL.md): デザインレビューのフィードバックを直し、レビューを頼みます。入口とは別のスキルで、Claude が `description` を見て自分で読み込みます。
-- [hooks/hooks.json](hooks/hooks.json) と [hooks/design-feedback.sh](hooks/design-feedback.sh): 依頼を送った時に動くフックです。「# デザインレビューのフィードバック」と `mdr-` の両方がある文が貼られたら、design-review を先に読み込むよう Claude に伝えます。`description` だけでは、AGENTS.md と `mini-task prime` を読んだ後に、スキルを読み込まずに直し始めることがあったからです。ほかの依頼では何も出しません。
+- [hooks/hooks.json](hooks/hooks.json) と [hooks/design-feedback.sh](hooks/design-feedback.sh): 依頼を送った時に動くフックです。「# デザインレビューのフィードバック」の見出しと `- id: mdr-` の行がある文が貼られたら、design-review を先に読み込むよう Claude に伝えます。どちらも行の先頭にある時だけ反応するので、文の途中で触れただけの依頼では何も出しません。`description` だけでは、AGENTS.md と `mini-task prime` を読んだ後に、スキルを読み込まずに直し始めることがあったからです。ほかの依頼では何も出しません。
 - [output-styles/mini-sketch.md](output-styles/mini-sketch.md): 返答を図、表、短い文のどれで返すかを決める output style です。[toy-crane/skills](https://github.com/toy-crane/skills) の `at-a-glance` の考え方に倣っています。
 
 このリポジトリの開発に使うもの:
 
 - [scripts/check.sh](scripts/check.sh): 「確かめる」で使う検査です。
+- [scripts/test-hooks.sh](scripts/test-hooks.sh): フックが、貼られたフィードバックにだけ反応するかを確かめます。`scripts/check.sh` からも走ります。
 - [scripts/eval.sh](scripts/eval.sh): 「効き目を測る」で使う比較です。
 - [evals/](evals/): 評価のケースです。1 つのフォルダが 1 つの依頼で、`prompt.md` が依頼、`scaffold.sh` が始めの状態、`graders/` が採点です。
 - [AGENTS.md](AGENTS.md) と [.claude/settings.json](.claude/settings.json): このリポジトリの作業を mini-task で記録するための設定です。`mini-task init` と `mini-task setup claude` が作りました。プラグインの動きには関わりません。
@@ -155,19 +156,20 @@ claude plugin marketplace remove mini-stack
 - design-review の `description` を変えると、フィードバックでない依頼でも読み込まれるようになることがあります。変えたら、`scripts/eval.sh main --case plain-style-change` で確かめます。
 - フックや design-review の読み込まれ方を変えたら、`claude plugin eval` ではなく、入れたプラグインで `claude -p` を走らせて確かめます。eval はプラグインのフックを走らせないからです (「効き目を測る」)。
 - `mini-sketch` に `force-for-plugin: true` は付けません。付けると、プラグインを入れた人が選んでいる output style を上書きします。`keep-coding-instructions: true` は外しません。外すと、Claude Code の標準のコーディングの指示が消えます。
-- skills、output style、マニフェストのどれかを直したら、`.claude-plugin/plugin.json` の `version` を上げます。同じ版のままだと、`claude plugin update` をしても入っている中身が入れ替わりません。
+- skills、フック、output style、マニフェストのどれかを直したら、`.claude-plugin/plugin.json` の `version` を上げます。同じ版のままだと、`claude plugin update` をしても入っている中身が入れ替わりません。
 
 ## 確かめる
 
-skills かマニフェストを直したら、コミットの前に実行します。`claude` コマンドが要ります。
+skills、フック、マニフェストのどれかを直したら、コミットの前に実行します。`claude` コマンドが要ります。
 
 ```bash
 scripts/check.sh
 ```
 
-確かめるのは次の 2 つです。どちらかが通らなければ、0 以外で終わります。
+確かめるのは次の 3 つです。どれかが通らなければ、0 以外で終わります。
 
 - `claude plugin validate --strict` で、marketplace、プラグインのマニフェスト、skills の frontmatter を検査します。
+- フックが、貼られたフィードバックに反応し、見出しや `mdr-` に触れただけの文には反応しないことを確かめます。
 - git で管理している Markdown の相対リンクの先が、全部あるかを確かめます。無ければ `README.md: リンク先がありません: AGENTS.md` のように出します。
 
 ### 効き目を測る
