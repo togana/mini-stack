@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: draw-request
+description: 図を頼まれたら draw を読み込み、実物の名前と失敗した時の行き先まで、返答の中に描く
+context:
+  scaffold_script: scaffold.sh

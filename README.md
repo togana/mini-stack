@@ -26,7 +26,7 @@ claude plugin install mini-stack@mini-stack --scope local
 
 設定は `.claude/settings.local.json` に書かれ、コミットされません。次に始めたセッションから使えます。全部のリポジトリで使うなら、2 つとも `--scope local` を外します。
 
-Skills に `mini-stack` と `design-review` が出れば、入っています。
+Skills に `mini-stack`、`design-review`、`draw` が出れば、入っています。
 
 ```bash
 claude plugin details mini-stack@mini-stack
@@ -57,6 +57,7 @@ mini-design-review を入れられない時は、変更を戻し、`待ち: mini
 | 「この API の使われ方を調べて」「この機能はやらないと記録して」 | 結果をタスクの close の理由に残す |
 | 「前回の続きから」 | 途中のタスクを引き継ぐ。ほかのエージェントが持っているものには触らない |
 | 「PR を開いて」 | 記録した経緯を本文に入れて開く |
+| 「この処理の流れを図で見せて」 | [図に描く](#図で見せてもらう) |
 | 「今週やったことをまとめて」 | `mini-task report` の出力を見せる |
 
 - 待っていることは、`待ち: ` で始まる open のタスクに残ります。`mini-task list` で見られます。
@@ -71,7 +72,19 @@ mini-design-review を入れられない時は、変更を戻し、`待ち: mini
 
 画面で確かめられなかった項目は、直ったことにせず open のまま残します。コメントを解決済みにするのはデザイナーです。
 
+### 図で見せてもらう
+
+「〜を図で見せて」「変更の前と後を図で比べて」のように頼むと、コードや設定を読んでから図に描きます。`/mini-stack:draw` に続けて書いても同じです。
+
+| 頼み方 | 描く場所 |
+| --- | --- |
+| 何も付けない | 会話の中。図を表示できない端末では、罫線と矢印の図 |
+| 「README に足して」「PR に入れて」 | Mermaid |
+| 「HTML のファイルで」 | 頼んだ形式のファイル |
+
 ### 返答を図で受け取る
+
+上の `draw` は、頼んだ時だけ図を描きます。頼まなくても図や表で返してほしい時は、こちらを使います。
 
 output style の `mini-sketch` を選ぶと、流れは図、比較は表、すぐ答えられる質問は 1〜2 文で返ります。選ぶには、リポジトリの `.claude/settings.local.json` に次の行を足します。
 
@@ -109,4 +122,4 @@ claude plugin marketplace remove mini-stack --scope local
 
 ファイルの役割、検査、評価の手順は [docs/development.md](docs/development.md) にあります。
 
-`mini-sketch` は [toy-crane/skills](https://github.com/toy-crane/skills) の `at-a-glance` に倣っています。
+`mini-sketch` は [toy-crane/skills](https://github.com/toy-crane/skills) の `at-a-glance` に、`draw` の描き方は [visual-explainer](https://github.com/nicobailon/visual-explainer) と [diagram-design](https://github.com/cathrynlavery/diagram-design) に倣っています。
