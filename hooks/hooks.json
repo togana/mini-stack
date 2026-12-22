@@ -1,0 +1,15 @@
+{
+  "description": "デザインレビューのフィードバックが貼られたら、design-review スキルを先に読み込ませる",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/design-feedback.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
