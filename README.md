@@ -73,7 +73,7 @@ claude plugin marketplace update mini-stack
 claude plugin update mini-stack@mini-stack
 ```
 
-更新したら、Claude Code を立ち上げ直します。`claude plugin update` は、入れた先を自分で見分けます。外す時は次の 2 つです。`--scope` を付けて入れた時は、外す時も同じ `--scope` を付け、入れたリポジトリの中で実行します。
+更新したら、Claude Code を立ち上げ直します。`claude plugin update` は、入れた先を自分で見分けます。`--scope local` で入れた時は、入れたリポジトリごとに、その中で実行します。外す時は次の 2 つです。`--scope` を付けて入れた時は、外す時も同じ `--scope` を付け、入れたリポジトリの中で実行します。
 
 ```bash
 claude plugin uninstall mini-stack@mini-stack
