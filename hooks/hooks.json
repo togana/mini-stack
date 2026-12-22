@@ -1,6 +1,16 @@
 {
-  "description": "デザインレビューのフィードバックが貼られたら、design-review スキルを先に読み込ませる",
+  "description": "local で入れたリポジトリでは依頼を mini-stack の手順で進めさせる。デザインレビューのフィードバックが貼られたら、design-review スキルを先に読み込ませる",
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\""
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [

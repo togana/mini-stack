@@ -1,6 +1,6 @@
 #!/bin/sh
-# hooks/design-feedback.sh が、貼られたフィードバックにだけ反応するかを確かめる。
-# フックが受け取る JSON では、依頼の改行は \n の 2 文字になっている。
+# hooks/design-feedback.sh が貼られたフィードバックにだけ、hooks/session-start.sh が local で入れたリポジトリでだけ反応するかを確かめる。
+# design-feedback.sh が受け取る JSON では、依頼の改行は \n の 2 文字になっている。
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -25,4 +25,26 @@ check 黙る '見出しが行の先頭にあるが、項目が無い' "$title"'\
 check 黙る '項目の行はあるが、見出しが文の途中にある' '`# デザインレビューのフィードバック` の例を足して\n- id: mdr-a1'
 check 黙る '見出しの段が違う' '#'"$title"'\n\n'"$item"
 check 黙る '関係の無い依頼' 'カードの見出しをもう少し大きくして'
+# check_start <反応する|黙る> <説明> <セッションのフォルダ>
+check_start() {
+	out=$(CLAUDE_PROJECT_DIR=$3 hooks/session-start.sh </dev/null)
+	if [ -n "$out" ]; then got=反応する; else got=黙る; fi
+	[ "$got" = "$1" ] && return
+	echo "session-start.sh: 「$2」で$1はずが、$got" >&2
+	status=1
+}
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+git init -q "$work/repo"
+git -C "$work/repo" -c user.name=t -c user.email=t@example.com commit -q --allow-empty -m init
+git -C "$work/repo" worktree add -q "$work/tree" 2>/dev/null
+mkdir "$work/repo/.claude" "$work/plain"
+check_start 黙る 'local の設定が無い' "$work/repo"
+check_start 黙る 'git のリポジトリでない' "$work/plain"
+echo '{"enabledPlugins":{"mini-stack@mini-stack":false}}' > "$work/repo/.claude/settings.local.json"
+check_start 黙る 'local で無効にしている' "$work/repo"
+echo '{"enabledPlugins":{"mini-stack@mini-stack": true}}' > "$work/repo/.claude/settings.local.json"
+check_start 反応する 'local で入れている' "$work/repo"
+check_start 反応する '設定の写しが無い worktree' "$work/tree"
 exit $status
