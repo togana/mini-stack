@@ -7,6 +7,7 @@
 | どれでも | [`scripts/check.sh`](#検査する) |
 | skills の進め方 | [`scripts/eval.sh main`](#効き目を測る) |
 | design-review の `description` | `scripts/eval.sh main --case plain-style-change`。関係の無い依頼で読み込まれないかを見る |
+| draw の `description` | `scripts/eval.sh main --case plain-explain`。図を頼まれていない説明で読み込まれないかを見る |
 | `session-start.sh` | [コマンドの無い依頼の手順](#コマンドの無い依頼もmini-stack-の手順で進む) |
 | `design-feedback.sh`、design-review の読み込まれ方 | [フィードバックを貼る手順](#フィードバックを貼るとdesign-review-が先に読み込まれる)。eval はフックを走らせない |
 | `worker.md`、サブエージェントの立て方 | [サブエージェントの 2 つの手順](#サブエージェントが-workermd-のとおりに動く) |
@@ -24,6 +25,7 @@
 | [skills/mini-stack/playbooks/](../skills/mini-stack/playbooks/) | 進め方。コードを変える `change`、片付ける `drain-queue`、PR にならない作業の `non-pr`、続きの `pickup`、PR を開く `opening-a-pr`、最初の `setup` |
 | [skills/mini-stack/worker.md](../skills/mini-stack/worker.md) | サブエージェントが最初に読む決まり |
 | [skills/design-review/SKILL.md](../skills/design-review/SKILL.md) | デザインレビュー。Claude が `description` を見て自分で読み込む |
+| [skills/draw/SKILL.md](../skills/draw/SKILL.md) | 図を頼まれた時の描き方と、描いた後の確認。Claude が `description` を見て自分で読み込む |
 | [hooks/hooks.json](../hooks/hooks.json) | フックの登録 |
 | [hooks/session-start.sh](../hooks/session-start.sh) | `--scope local` で入れたリポジトリで、コマンドの無い依頼も入口から始めるよう Claude に伝える |
 | [hooks/design-feedback.sh](../hooks/design-feedback.sh) | フィードバックが貼られたら、design-review を先に読み込むよう Claude に伝える |
@@ -46,6 +48,7 @@
 - skills には、`mini-task prime` の出力と mini-design-review の README に足す手順だけを書きます。写すと、ツールが変わった時に食い違います。
 - `session-start.sh` は、`--scope local` で入れたリポジトリでだけ反応させます。全部のリポジトリで反応すると、どこでも `setup` が走ります。
 - `design-feedback.sh` は、見出し「# デザインレビューのフィードバック」と `- id: mdr-` が、どちらも行の先頭にある時だけ反応させます。
+- `draw` には、寸法、色、文字の置き方を書きません。描画ツールの案内と食い違うからです。
 - `mini-sketch` に `force-for-plugin: true` を付けません。使う人が選んでいる output style を上書きするからです。
 - `mini-sketch` の `keep-coding-instructions: true` は外しません。外すと、Claude Code の標準のコーディングの指示が消えます。
 
@@ -101,6 +104,7 @@ scripts/eval.sh none
 - `AGENTS.md` は読み込まれません。`setup` 以外のケースでは、`append_system_prompt` で読ませています。`none` の側は、mini-task だけを入れたリポジトリに当たります。
 - `.claude/settings.json` に書き込めません。`setup` のケースは、`mini-task setup claude` を実行したかだけを見ます。
 - サブエージェントの中のやり取りは残りません。`subagents` のケースは、heartbeat を実行したかを見ません。
+- 会話の中に図を表示するツールがありません。`draw-request` は、返答に罫線で描いた図だけを見ます。
 - npm につながりません。`review-request` のケースは、依存を入れ終えた状態から始めます。
 
 ## 手で確かめる
