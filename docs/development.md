@@ -37,6 +37,7 @@
 | --- | --- |
 | [scripts/check.sh](../scripts/check.sh) | 検査 |
 | [scripts/test-hooks.sh](../scripts/test-hooks.sh) | フックの検査。`check.sh` からも走る |
+| [scripts/test-feedback-format.sh](../scripts/test-feedback-format.sh) | 公開中の mini-design-review が書き出す文に、`design-feedback.sh` が反応するかの検査。npm につなぐので `check.sh` からは走らない |
 | [scripts/eval.sh](../scripts/eval.sh) | 評価の比較 |
 | [evals/](../evals/) | 評価のケース。`prompt.md` が依頼、`scaffold.sh` が始めの状態、`graders/` が採点 |
 | [AGENTS.md](../AGENTS.md)、[.claude/settings.json](../.claude/settings.json) | このリポジトリの作業を mini-task で記録する設定。プラグインの動きには関わらない |
@@ -63,6 +64,18 @@ scripts/check.sh
 マニフェストと skills の書式、フックが反応する条件、Markdown の相対リンクの先を見ます。どれかが通らなければ、0 以外で終わります。`#` を含むリンクは見ません。
 
 PR と `main` への push では、[GitHub Actions](../.github/workflows/check.yml) が同じものを走らせます。通らない PR はマージできません。Actions の版は Dependabot が週 1 回 PR で上げ、検査が通れば自動でマージされます。CI で使う Claude Code の版は対象外なので、手で上げます。
+
+### mini-design-review と書式が合うか
+
+`design-feedback.sh` を直したら、これも実行します。npm の `latest` が書き出す文を、フックに渡して確かめます。
+
+```bash
+scripts/test-feedback-format.sh
+```
+
+公開する前の版は、ビルドしたパッケージのフォルダを渡すと確かめられます。
+
+[GitHub Actions](../.github/workflows/feedback-format.yml) が、PR、`main` への push、毎日 1 回の時に走らせます。毎日走らせるのは、mini-design-review を公開しても、このリポジトリの CI は動かないからです。落ちても PR はマージできます。落ちたら、mini-design-review の書式の変更に合わせてフックと `test-hooks.sh` の例を直します。
 
 ## 効き目を測る
 

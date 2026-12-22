@@ -1,0 +1,30 @@
+# npm で公開中の mini-design-review が書き出す文に、hooks/design-feedback.sh が反応するかを確かめる。
+# mini-design-review を公開してもこのリポジトリの CI は動かないので、毎日走らせて気付く。
+# 相手側の変更や npm の不調で関係の無い PR を止めないよう、check.yml とは分け、必須の検査にはしない。
+name: feedback-format
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feedback-format-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  feedback-format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - run: scripts/test-feedback-format.sh
