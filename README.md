@@ -36,6 +36,16 @@ Claude Code で、次の 2 つを実行します。
 /plugin marketplace add /path/to/mini-stack
 ```
 
+入れる先は、既定ではユーザーの設定 (`~/.claude/settings.json`) で、全部のリポジトリで効きます。使うリポジトリだけに入れる時は、そのリポジトリの中で、2 つとも `--scope` を付けて実行します。`local` は自分だけに効き、`.claude/settings.local.json` に書かれてコミットされません。`project` はリポジトリを使う全員に効き、`.claude/settings.json` に書かれます。
+
+```bash
+claude plugin marketplace add togana/mini-stack --scope local
+```
+
+```bash
+claude plugin install mini-stack@mini-stack --scope local
+```
+
 入ったかどうかは、次のコマンドで分かります。Skills に `mini-stack` と `design-review` の 2 つが出れば入っています。入れた後に始めたセッションで使えます。
 
 ```bash
@@ -61,7 +71,7 @@ claude plugin marketplace update mini-stack
 claude plugin update mini-stack@mini-stack
 ```
 
-更新したら、Claude Code を立ち上げ直します。外す時は次の 2 つです。
+更新したら、Claude Code を立ち上げ直します。`claude plugin update` は、入れた先を自分で見分けます。外す時は次の 2 つです。`--scope` を付けて入れた時は、外す時も同じ `--scope` を付け、入れたリポジトリの中で実行します。
 
 ```bash
 claude plugin uninstall mini-stack@mini-stack
