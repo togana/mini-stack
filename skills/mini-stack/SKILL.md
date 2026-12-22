@@ -25,6 +25,7 @@ disable-model-invocation: true
 | 前回の続き、ほかのエージェントの作業の引き継ぎ | [pickup](playbooks/pickup.md) |
 | PR を開く | [opening-a-pr](playbooks/opening-a-pr.md) |
 | 「# デザインレビューのフィードバック」で始まる文章が貼られた。デザインレビューを頼む | [design-review スキル](../design-review/SKILL.md) |
+| 図で見せる、図に描く | [draw スキル](../draw/SKILL.md)。図を見せるだけなら、タスクは作らない |
 | 何をしたかの報告、日報 | プレイブックは使わない。`mini-task report --markdown` の出力を見せる。期間は `--since 7d` のように指定する |
 
 どのプレイブックも、最後は [opening-a-pr](playbooks/opening-a-pr.md) を通る。
