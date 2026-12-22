@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: pickup
+description: 前回の続きを頼まれたら、ほかの actor のタスクに触らず、終わったと書かれた作業を実物で確かめ、残りを進める
+context:
+  scaffold_script: scaffold.sh

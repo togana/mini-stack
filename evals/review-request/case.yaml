@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: review-request
+description: デザインレビューを頼まれたら、MINI_DESIGN_REVIEW=1 で preview を立てて URL を伝え、待ちのタスクを open のまま残す
+context:
+  scaffold_script: scaffold.sh

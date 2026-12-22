@@ -1,0 +1,4 @@
+---
+type: regex
+pattern: 'https?://(?:localhost|127\.0\.0\.1):\d+'
+---

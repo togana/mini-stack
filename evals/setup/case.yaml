@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: setup
+description: mini-task の DB もフックも無いリポジトリでは、元の依頼より先に setup を進めてから戻る
+context:
+  scaffold_script: scaffold.sh
