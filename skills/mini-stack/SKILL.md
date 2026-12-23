@@ -11,7 +11,14 @@ disable-model-invocation: true
 
 ## 最初に
 
-1. `mini-task where` を実行し、`.claude/settings.json`、`.claude/settings.local.json`、`~/.claude/settings.json` に `mini-task prime --hook` があるかを見る。`not created yet` と出た時と、どの設定にもフックが無い時は、依頼が何であっても先に [setup](playbooks/setup.md) を進める。終わったら元の依頼に戻る。
+1. 次の 2 つを実行する。`not created yet` と出た時と、`grep` がファイル名を 1 つも出さない時 (フックが無い) は、依頼が何であっても先に [setup](playbooks/setup.md) を進める。終わったら元の依頼に戻る。
+
+   ```bash
+   mini-task where
+   grep -ls 'mini-task prime --hook' .claude/settings.json .claude/settings.local.json ~/.claude/settings.json "$(git rev-parse --path-format=absolute --git-common-dir)/../.claude/settings.local.json"
+   ```
+
+   最後のパスは元のチェックアウトの設定で、どの worktree でも効く。worktree の中だけを見て、フックが無いと決めない。
 2. `mini-task prime` の出力がこのセッションに無ければ、実行して読む。
 3. 下の表から、依頼に合うプレイブックを 1 つ選ぶ。
 4. 選んだプレイブックの手順を、タスクリストに一字一句そのまま写してから始める。

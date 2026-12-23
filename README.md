@@ -14,7 +14,7 @@ flowchart LR
 
 ## 入れる
 
-先に、タスクと決めたことを記録する [mini-task](https://github.com/togana/mini-task) と、PR を開く [GitHub CLI](https://cli.github.com/) (`gh`) を入れます。次に、使うリポジトリの中で実行します。
+先に、タスクと決めたことを記録する [mini-task](https://github.com/togana/mini-task) と、PR を開く [GitHub CLI](https://cli.github.com/) (`gh`) を入れます。mini-task がもう入っている時は、最新の版に上げます。次に、使うリポジトリの中で実行します。
 
 ```bash
 claude plugin marketplace add togana/mini-stack --scope local
@@ -39,7 +39,7 @@ mini-task の DB かフックが無いリポジトリでは、先に足りない
 | 足すもの | 中身 |
 | --- | --- |
 | `AGENTS.md` | エージェント向けの mini-task の使い方 |
-| `.claude/settings.json` | mini-task のフック |
+| `.claude/settings.local.json` | mini-task のフック。コミットはされない。worktree で頼んでも、元のチェックアウトのファイルに入る |
 | `.mini-task/` | タスクの DB。コミットはされない |
 | `package.json`、lockfile、Vite か Next.js の設定 | preview の画面にコメントを付ける [mini-design-review](https://github.com/togana/mini-design-review)。Vite か Next.js で JSX か TSX を書いているリポジトリだけ。使える版は mini-design-review の README にある |
 
