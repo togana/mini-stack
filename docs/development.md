@@ -115,7 +115,7 @@ scripts/eval.sh none
 - 進め方そのものが良いかは測りません。skills に書いた進め方が守られるかだけを測ります。
 - フックは走りません。`design-feedback` の `skill-fired` と `not-closed-unverified` は、フックが無い時の数字です。
 - `AGENTS.md` は読み込まれません。`setup` 以外のケースでは、`append_system_prompt` で読ませています。`none` の側は、mini-task だけを入れたリポジトリに当たります。
-- `.claude/settings.json` に書き込めません。`setup` のケースは、`mini-task setup claude` を実行したかだけを見ます。
+- `.claude/` の設定ファイルに書き込めません。`setup` のケースは、`mini-task setup claude --scope local` を実行したかだけを見ます。
 - サブエージェントの中のやり取りは残りません。`subagents` のケースは、heartbeat を実行したかを見ません。
 - 会話の中に図を表示するツールがありません。`draw-request` は、返答に罫線で描いた図だけを見ます。
 - npm につながりません。`review-request` のケースは、依存を入れ終えた状態から始めます。
@@ -159,7 +159,7 @@ cd "$(mktemp -d)" && git init -q && git commit -q --allow-empty -m init
 claude -p "/mini-stack:mini-stack README.md を作って" --allowedTools "Bash Read Edit Write Skill" < /dev/null
 ```
 
-`mini-task where` に DB のパスが出て、`AGENTS.md` と `.claude/settings.json` がコミットされていれば合格です。
+`mini-task where` に DB のパスが出て、`AGENTS.md` がコミットされ、`.claude/settings.local.json` にフックが入り、`.claude/settings.json` ができていなければ合格です。
 
 ### setup が mini-design-review を組み込む
 
