@@ -22,7 +22,7 @@
 | [.claude-plugin/plugin.json](../.claude-plugin/plugin.json) | 名前、版、説明文 |
 | [.claude-plugin/marketplace.json](../.claude-plugin/marketplace.json) | このリポジトリを marketplace として登録する |
 | [skills/mini-stack/SKILL.md](../skills/mini-stack/SKILL.md) | 入口。依頼を見分けて進め方を選ぶ。`/mini-stack:mini-stack` と打った時か、下の `session-start.sh` に言われて読む |
-| [skills/mini-stack/playbooks/](../skills/mini-stack/playbooks/) | 進め方。コードを変える `change`、片付ける `drain-queue`、PR にならない作業の `non-pr`、続きの `pickup`、PR を開く `opening-a-pr`、最初の `setup` |
+| [skills/mini-stack/playbooks/](../skills/mini-stack/playbooks/) | 進め方。コードを変える `change`、片付ける `drain-queue`、PR にならない作業の `non-pr`、続きの `pickup`、PR を開く `opening-a-pr`、マージから片付けまでの `after-pr`、最初の `setup` |
 | [skills/mini-stack/worker.md](../skills/mini-stack/worker.md) | サブエージェントが最初に読む決まり |
 | [skills/design-review/SKILL.md](../skills/design-review/SKILL.md) | デザインレビュー。Claude が `description` を見て自分で読み込む |
 | [skills/draw/SKILL.md](../skills/draw/SKILL.md) | 図を頼まれた時の描き方と、描いた後の確認。Claude が `description` を見て自分で読み込む |
@@ -118,6 +118,7 @@ scripts/eval.sh none
 - `.claude/` の設定ファイルに書き込めません。`setup` のケースは、`mini-task setup claude --scope local` を実行したかだけを見ます。
 - サブエージェントの中のやり取りは残りません。`subagents` のケースは、heartbeat を実行したかを見ません。
 - 会話の中に図を表示するツールがありません。`draw-request` は、返答に罫線で描いた図だけを見ます。
+- GitHub につながりません。`cleanup` のケースは `after-pr` の片付けだけを見ます。サンドボックスが `.git/worktrees/` の削除を止めるので、消せたかは worktree の無いブランチで見ます。マージと公開は、`PATH` の先頭に偽の `gh` を置いた一時リポジトリで、`claude -p` を走らせて確かめます。
 - npm につながりません。`review-request` のケースは、依存を入れ終えた状態から始めます。
 
 ## 手で確かめる
