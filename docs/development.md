@@ -40,7 +40,7 @@
 | [scripts/test-feedback-format.sh](../scripts/test-feedback-format.sh) | 公開中の mini-design-review が書き出す文に、`design-feedback.sh` が反応するかの検査。npm につなぐので `check.sh` からは走らない |
 | [scripts/eval.sh](../scripts/eval.sh) | 評価の比較 |
 | [evals/](../evals/) | 評価のケース。`prompt.md` が依頼、`scaffold.sh` が始めの状態、`graders/` が採点 |
-| [AGENTS.md](../AGENTS.md)、[.claude/settings.json](../.claude/settings.json) | このリポジトリの作業を mini-task で記録する設定。プラグインの動きには関わらない |
+| [AGENTS.md](../AGENTS.md) | このリポジトリの作業を mini-task で記録する設定。プラグインの動きには関わらない |
 | [.claude/rules/commit-message.md](../.claude/rules/commit-message.md) | コミットメッセージの決まり |
 
 ## 守ること
